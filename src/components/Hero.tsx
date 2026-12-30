@@ -25,7 +25,11 @@ export default function Hero() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (!reduced) {
+    const saveData = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection?.saveData;
+
+    if (!reduced && !saveData) {
       videoRef.current?.play().catch(() => {});
     }
   }, []);
@@ -58,14 +62,17 @@ export default function Hero() {
           muted={isMuted}
           playsInline
           preload="metadata"
-          poster="/poster.jpg"
+          poster="/poster-2k.jpg"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           className="pixel-video h-full w-full object-cover object-center opacity-40"
         >
-          <source src="/night-coding-room-4k-vibrant.mp4" type="video/mp4" />
+          <source
+            media="(max-width: 767px)"
+            src="/night-coding-room-clean.mp4"
+            type="video/mp4"
+          />
           <source src="/night-coding-room-vibrant.mp4" type="video/mp4" />
-          <source src="/night-coding-room-clean.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-[#09090B]/85" />
       </div>

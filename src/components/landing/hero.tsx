@@ -32,6 +32,17 @@ export default function LandingHero() {
   const [zenMode, setZenMode] = useState<boolean>(false);
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const saveData = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection?.saveData;
+    if (reducedMotion || saveData) {
+      videoRef.current?.pause();
+      setIsPlaying(false);
+      return;
+    }
     videoRef.current?.play().catch(() => {});
   }, []);
 
@@ -167,12 +178,15 @@ export default function LandingHero() {
             loop
             muted={isMuted}
             playsInline
-            poster="/poster.jpg"
+            poster="/poster-2k.jpg"
             className="w-full h-full object-cover object-center pixel-video transition-all duration-700"
           >
-            <source src="/night-coding-room-4k-vibrant.mp4" type="video/mp4" />
+            <source
+              media="(max-width: 767px)"
+              src="/night-coding-room-clean.mp4"
+              type="video/mp4"
+            />
             <source src="/night-coding-room-vibrant.mp4" type="video/mp4" />
-            <source src="/night-coding-room-clean.mp4" type="video/mp4" />
           </video>
         </div>
 

@@ -62,7 +62,7 @@ export default function Home() {
                 className="relative rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               >
                 <img
-                  src="/images/profile.jpg"
+                  src="/_next/image?url=%2Fimages%2Fprofile.jpg&w=128&q=75"
                   alt={PROFILE.name}
                   className="size-10 rounded-xl border border-white/20 object-cover"
                 />

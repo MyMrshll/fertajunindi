@@ -20,6 +20,10 @@ import {
   type GalleryItem,
 } from "@/lib/gallery";
 import { INSTAGRAM_URL } from "@/lib/projects";
+import {
+  optimizedImageSrc,
+  optimizedImageSrcSet,
+} from "@/lib/image-src";
 
 const ASPECT_CLASS: Record<GalleryAspect, string> = {
   portrait: "aspect-[3/4]",
@@ -203,7 +207,9 @@ export function GalleryClient() {
                 className={`relative w-full overflow-hidden bg-[#09090B] ${ASPECT_CLASS[item.aspect]}`}
               >
                 <img
-                  src={item.src}
+                  src={optimizedImageSrc(item.src, 640)}
+                  srcSet={optimizedImageSrcSet(item.src, [384, 640, 828])}
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   alt={item.title}
                   loading="lazy"
                   decoding="async"

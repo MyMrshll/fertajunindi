@@ -2,6 +2,10 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import {
+  optimizedImageSrc,
+  optimizedImageSrcSet,
+} from "@/lib/image-src";
 
 type ImageWithSkeletonProps = React.ImgHTMLAttributes<HTMLImageElement> & {
   wrapperClassName?: string;
@@ -15,6 +19,10 @@ export function ImageWithSkeleton({
   onLoad,
   onError,
   alt = "",
+  src,
+  srcSet,
+  sizes,
+  loading = "lazy",
   ...props
 }: ImageWithSkeletonProps) {
   const imageRef = React.useRef<HTMLImageElement>(null);
@@ -53,6 +61,14 @@ export function ImageWithSkeleton({
       <img
         ref={imageRef}
         alt={alt}
+        src={typeof src === "string" ? optimizedImageSrc(src, 1080) : src}
+        srcSet={
+          srcSet ??
+          (typeof src === "string" ? optimizedImageSrcSet(src) : undefined)
+        }
+        sizes={sizes ?? "(max-width: 768px) 100vw, 50vw"}
+        loading={loading}
+        decoding="async"
         onLoad={(event) => {
           settle();
           onLoad?.(event);

@@ -19,6 +19,7 @@ export function FeaturedProject({ project }: { project: Project }) {
         <ImageWithSkeleton
           src={project.image}
           alt={project.title}
+          loading="eager"
           wrapperClassName="absolute inset-0"
           className="scale-[1.05] opacity-20 blur-sm"
           style={{ objectPosition: "right center" }}

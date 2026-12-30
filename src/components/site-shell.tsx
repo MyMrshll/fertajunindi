@@ -144,7 +144,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 >
                   <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-white/15 bg-[#18181B]">
                     <img
-                      src="/images/profile.jpg"
+                      src="/_next/image?url=%2Fimages%2Fprofile.jpg&w=128&q=75"
                       alt=""
                       className="size-full object-cover"
                     />
@@ -264,7 +264,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               >
                 <img
-                  src="/images/profile.jpg"
+                  src="/_next/image?url=%2Fimages%2Fprofile.jpg&w=128&q=75"
                   alt="Ferta Junindi"
                   className="size-9 rounded-lg border border-white/15 object-cover"
                 />

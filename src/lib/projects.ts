@@ -38,6 +38,37 @@ const og = (repo: string) => `/projects/${repo.toLowerCase()}.png`;
 
 export const PROJECTS: Project[] = [
   {
+    id: 9,
+    image: "/projects/tampah.svg",
+    title: "TAMPAH",
+    category: "Offline-First POS",
+    year: "2026",
+    description:
+      "Offline-first point of sale for vegetable shops in Meulaboh: phone cashier with mixed units (kg, ons, ikat, pcs), daily prices, FIFO stock, kasbon tracking, and shift recaps. Live as a PWA with its own API and landing page, built SaaS-ready from day one.",
+    tags: ["TypeScript", "React", "Vite", "NestJS", "Supabase"],
+    demo: "https://tampah-landing.vercel.app",
+  },
+  {
+    id: 10,
+    image: "/projects/nuansbot.svg",
+    title: "NUANSBOT",
+    category: "Discord AI Agent",
+    year: "2026",
+    description:
+      "AI agent for the Nuanscape Discord server, running 24/7 on Railway: slash commands, mention-to-chat with memory, moderation, welcome and auto-role, activity logs, and a ticket system with private channels and transcripts on close.",
+    tags: ["Node.js", "discord.js", "Groq", "Railway", "Docker"],
+  },
+  {
+    id: 11,
+    image: "/projects/myrep-pulih.svg",
+    title: "MYREP PULIH",
+    category: "Martech Hackathon 2026",
+    year: "2026",
+    description:
+      "Retention solution for the MoraRepublic/MyRepublic use case at Martech Hackathon 2026, built with team Nuansteam as The Builder: a WhatsApp case-certainty contract on Meta Business Agent with a consequential next-update promise, automatic escalation, and two-key closure verification. Proposal stage.",
+    tags: ["Meta Business Agent", "WhatsApp", "Retention", "Hackathon"],
+  },
+  {
     id: 1,
     image: og("Vectora"),
     title: "VECTORA",

@@ -25,6 +25,11 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  const featuredProject =
+    PROJECTS.find((project) => project.title === "TAMPAH") ?? PROJECTS[0];
+  const latestProject =
+    PROJECTS.find((project) => project.title === "MYREP PULIH") ??
+    PROJECTS[PROJECTS.length - 1];
   const stats = buildDashboardStats({
     projects: PROJECTS,
     collaborations: COLLABORATIONS,
@@ -80,10 +85,10 @@ export default function ProjectsPage() {
 
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-5">
           <div className="min-w-0 space-y-4 sm:space-y-5">
-            <FeaturedProject project={PROJECTS[0]} />
+            <FeaturedProject project={featuredProject} />
             <ProjectLibrary projects={PROJECTS} />
             <LatestStrip
-              project={PROJECTS[PROJECTS.length - 1]}
+              project={latestProject}
               stats={stats}
             />
           </div>

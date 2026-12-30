@@ -97,6 +97,22 @@ export const ACHIEVEMENTS: Achievement[] = [
     tags: ["AI Agents", "PicoClaw Gateway", "Healthcare Tech", "Go", "TypeScript"],
   },
   {
+    id: "martech-hackathon-2026",
+    title: "Martech Hackathon 2026 Participant — MyRep Pulih (Tahap Proposal)",
+    subtitle: "Use case MoraRepublic/MyRepublic (kategori Retention) bersama tim Nuansteam",
+    category: "competition",
+    issuer: "Martech Hackathon 2026 (1ENGAGE × Meta)",
+    year: "2026",
+    award: "Tahap Proposal (In Progress)",
+    rank: "Tahap Proposal",
+    medalVariant: "trophy",
+    highlight: false,
+    badge: "TAHAP PROPOSAL",
+    description:
+      "Berperan sebagai The Builder di tim Nuansteam (Universitas Islam Negeri Arraniry) untuk use case MoraRepublic/MyRepublic kategori Retention. Merancang MyRep Pulih: kontrak kepastian kasus di WhatsApp berbasis Meta Business Agent dengan janji kabar berikutnya yang berkonsekuensi otomatis, eskalasi otomatis, dan penutupan terverifikasi dua kunci. Saat ini berada pada tahap proposal.",
+    tags: ["Meta Business Agent", "WhatsApp", "Retention", "Customer Experience"],
+  },
+  {
     id: "utu-awards-2026",
     title: "Competitor & Nominator — The 11th UTU Awards",
     subtitle: "Universitas Teuku Umar Annual Innovation Competition",
